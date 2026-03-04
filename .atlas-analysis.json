@@ -1,0 +1,94 @@
+{
+  "projectType": "general",
+  "projectName": "Scrcpy for Android",
+  "projectDescription": "An Android application that mirrors and controls remote Android devices over ADB using the scrcpy protocol.",
+  "theme": "palm",
+  "primaryColor": "#e25c23",
+  "lightColor": "#8c5c34",
+  "darkColor": "#1c141f",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "User Guide",
+            "pages": [
+              "guides/connection-setup",
+              "guides/configuration",
+              "guides/control-features",
+              "guides/troubleshooting"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/architecture",
+              "advanced/network-setup",
+              "advanced/headless-mode"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Architecture",
+            "pages": [
+              "development/overview",
+              "development/client-module",
+              "development/server-module"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "pages": [
+              "api/scrcpy-service",
+              "api/video-decoder",
+              "api/audio-decoder",
+              "api/event-controller"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/setup",
+              "contributing/guidelines"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Mirror Android device screens to another Android device over network",
+    "Full touch control support with multi-touch gestures",
+    "Audio and video streaming with configurable bitrate and resolution",
+    "ADB-based wireless connection with automatic port forwarding",
+    "Hardware navigation button support and proximity sensor integration",
+    "Viewing-only mode and headless operation support"
+  ],
+  "publicApiSurface": [
+    "Scrcpy.start(surface, serverAdr, screenHeight, screenWidth, delay)",
+    "Scrcpy.touchevent(event, landscape, displayW, displayH)",
+    "Scrcpy.sendKeyevent(keycode)",
+    "Scrcpy.get_remote_device_resolution()",
+    "VideoDecoder.configure(surface, width, height, sps, pps)",
+    "VideoDecoder.decodeSample(packet, offset, size, presentationTime, flags)",
+    "AudioDecoder.configure(codecSpecificData)",
+    "AudioDecoder.decodeSample(packet, offset, size, presentationTime, flags)",
+    "SendCommands.SendAdbCommands(context, ip, port, forwardport, localip, bitrate, size)",
+    "EventController - touch and key event handling on server side",
+    "ScreenEncoder - video encoding on server side",
+    "AudioEncoder - audio encoding on server side"
+  ]
+}
