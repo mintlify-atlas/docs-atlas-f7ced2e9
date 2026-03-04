@@ -1,0 +1,99 @@
+---
+title: Introduction
+description: Learn about Scrcpy for Android - mirror and control Android devices from another Android device
+---
+
+## What is Scrcpy for Android?
+
+Scrcpy for Android is an Android port of the popular desktop application [Scrcpy](https://github.com/Genymobile/scrcpy). It allows you to mirror and control a remote Android device directly from another Android device, turning your phone or tablet into a portable remote access tool.
+
+Unlike the desktop version that requires a computer, Scrcpy for Android runs entirely on Android, enabling device-to-device mirroring and control over your local network.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Real-time mirroring" icon="display">
+    View another Android device's screen in real-time with configurable resolution and bitrate
+  </Card>
+  <Card title="Touch control" icon="hand-pointer">
+    Control the remote device with touch gestures, including multi-touch support
+  </Card>
+  <Card title="Network-based" icon="wifi">
+    Connect to devices over your local network using ADB wireless debugging
+  </Card>
+  <Card title="Customizable settings" icon="sliders">
+    Adjust resolution (640x360 to 1920x1080), bitrate (1-6 Mbps), and delay settings
+  </Card>
+</CardGroup>
+
+## Common use cases
+
+- **Remote device management**: Control and troubleshoot Android devices without physical access
+- **Testing and development**: Test apps on remote devices during development
+- **Device monitoring**: Monitor another device's activity in real-time
+- **Presentations**: Display a phone screen to a larger tablet for demonstrations
+- **Viewing mode**: Watch content from one device on another without control
+
+## System requirements
+
+<Note>
+  Both devices must be running **Android 5.0 (API level 21) or higher**.
+</Note>
+
+### Network requirements
+
+- Both devices must be connected to the **same local network** (Wi-Fi)
+- The target device must have **ADB wireless debugging** enabled
+- Default ADB port: **5555**
+- Local forwarding port: **7008**
+
+### Permissions required
+
+Scrcpy for Android requires the following permissions:
+
+- **Internet**: Establish network connections to remote devices
+- **Access Wi-Fi State**: Detect network connectivity
+
+## How it differs from desktop Scrcpy
+
+| Feature | Desktop Scrcpy | Scrcpy for Android |
+|---------|---------------|--------------------|
+| Platform | Windows, macOS, Linux | Android 5.0+ |
+| Connection | USB or ADB wireless | ADB wireless only |
+| Control device | Computer keyboard/mouse | Touch gestures |
+| Use case | Development workstation | Mobile device management |
+| Portability | Requires computer | Fully portable |
+
+## Resolution and bitrate options
+
+The app supports multiple resolution and bitrate configurations:
+
+**Resolutions**: 1920x1080, 1600x720, 1280x720, 1200x540, 960x720, 800x448, 640x360
+
+**Bitrates**: 6 Mbps, 4 Mbps, 2 Mbps, 1 Mbps
+
+<Tip>
+  For best performance on most networks, use **1280x720** resolution with **2 Mbps** bitrate.
+</Tip>
+
+## Architecture
+
+Scrcpy for Android uses a client-server architecture:
+
+1. **Client app**: Runs on your Android device (controller)
+2. **Server component**: Deployed to the target device via ADB (`scrcpy-server.jar`)
+3. **ADB bridge**: Handles communication and port forwarding
+4. **Media decoders**: Process video and audio streams for display
+
+The app automatically pushes the server component to the target device and establishes a TCP connection on port 7007, forwarded to your local port 7008.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Download and install Scrcpy for Android on your device
+  </Card>
+  <Card title="Quick start" icon="rocket" href="/quickstart">
+    Connect to your first device in minutes
+  </Card>
+</CardGroup>
